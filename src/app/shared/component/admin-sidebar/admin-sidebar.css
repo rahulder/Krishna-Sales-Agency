@@ -1,0 +1,11 @@
+.sidebar { width: 250px; }
+.nav-link.active { 
+    background-color: #0d6efd; 
+}
+.nav-link {
+    cursor: pointer;
+}
+
+.text-color {
+  color: #ffc107;
+}

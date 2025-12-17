@@ -1,0 +1,43 @@
+<div class="d-flex">
+  <!-- Sidebar -->
+  <nav class="sidebar bg-dark text-white vh-100 p-3">
+    <div class="text-center mb-4">
+      <img class="rounded-circle mb-2" alt="img" />
+      <h4 class="mb-0">Admin</h4>
+      <small class="text-muted text-color">admin@store.com</small>
+    </div>
+
+    <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+        <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link text-white"
+          >Dashboard</a
+        >
+      </li>
+
+      <li class="nav-item">
+        <a routerLink="/admin/customers" routerLinkActive="active" class="nav-link text-white"
+          >Customers</a
+        >
+      </li>
+
+      <li class="nav-item">
+        <a routerLink="/admin/distributors" routerLinkActive="active" class="nav-link text-white"
+          >Delivery Boys</a
+        >
+      </li>
+
+      <li class="nav-item">
+        <a routerLink="/admin/orders" routerLinkActive="active" class="nav-link text-white">Orders</a>
+      </li>
+
+      <li class="nav-item mt-3">
+        <button class="btn btn-outline-light w-100" (click)="logout()">Logout</button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="flex-grow-1 p-4">
+    <router-outlet></router-outlet>
+  </div>
+</div>

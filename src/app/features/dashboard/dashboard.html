@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <h2 class="fw-bold mb-4">Admin Dashboard</h2>
+
+  <!-- Stats Cards -->
+  <div class="row g-3">
+    @for (card of stats; track $index) {
+        <div class="col-md-3">
+          <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+              <h6 class="text-muted">{{ card.label }}</h6>
+              <h3 class="fw-bold">{{ card.value }}</h3>
+            </div>
+          </div>
+        </div>
+    }
+  </div>
+
+  <!-- Charts -->
+  <div class="row mt-4">
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="fw-semibold">Monthly Sales</h6>
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6 class="fw-semibold">Order Status</h6>
+          <canvas id="orderChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

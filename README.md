@@ -57,3 +57,22 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+# Smart Store – Angular 18
+
+## Setup
+
+npm install
+ng serve
+
+## Roles
+
+Admin / Customer / Delivery
+
+## Angular Features Used
+
+- Standalone Components
+- Signals
+- Route Guards
+- Interceptors
+- Reactive Forms
