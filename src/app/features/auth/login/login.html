@@ -3,11 +3,11 @@
     <div class="col-md-4 col-sm-8">
       <div class="card shadow-lg border-0 rounded-4">
         <div class="card-body p-4">
-          <h3 class="text-center mb-4 fw-bold">Krishna Store Login</h3>
+          <h3 class="text-center mb-4 fw-bold">Krishna Sales Login</h3>
 
           <form [formGroup]="form" (ngSubmit)="submit()">
             <div class="mb-3">
-              <label class="form-label">Email address</label>
+              <label class="form-label">Email</label>
               <input
                 type="email"
                 class="form-control"
@@ -32,14 +32,14 @@
               }
             </div>
 
-            <div class="mb-3">
+            <!-- <div class="mb-3">
               <label class="form-label">Role</label>
               <select class="form-select" formControlName="role">
                 <option value="Admin">Admin</option>
                 <option value="Customer">Customer</option>
                 <option value="Delivery">Delivery Boy</option>
               </select>
-            </div>
+            </div> -->
 
             <button
               type="submit"

@@ -1,21 +1,35 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../../environment';
+import { HttpClient } from '@angular/common/http';
+import { tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private _user = signal<any>(null);
+  private API_KEY = environment.firebase.apiKey;
 
-  login(user: any) {
-    localStorage.setItem('token', 'dummy-token');
-    localStorage.setItem('user', user.role);
-    this._user.set(user);
-    return;
+  http = inject(HttpClient);
+
+  login(email: string, password: string, role?: string) {
+    const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${this.API_KEY}`;
+
+    return this.http
+      .post<any>(url, {
+        email,
+        password,
+        returnSecureToken: true,
+      })
+      .pipe(
+        tap((res) => {
+          localStorage.setItem('token', res?.idToken);
+          localStorage.setItem('user', role || 'Admin');
+        })
+      );
   }
 
   logout() {
     localStorage.clear();
-    this._user.set(null);
   }
 
   isLoggedIn() {

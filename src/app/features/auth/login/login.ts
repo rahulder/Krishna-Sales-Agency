@@ -21,7 +21,23 @@ export class Login {
   });
 
   submit() {
-    this.auth.login(this.form.value);
-    this.router.navigateByUrl('/admin/dashboard');
+    if (this.form.invalid) {
+      return;
+    }
+
+    this.auth
+      .login(
+        this.form.value.email as string,
+        this.form.value.password as string,
+        this.form.value.role as string
+      )
+      .subscribe({
+        next: (res) => {
+          this.router.navigateByUrl('/admin/dashboard');
+        },
+        error: (err) => {
+          alert('Login failed. Please check your credentials.');
+        },
+      });
   }
 }

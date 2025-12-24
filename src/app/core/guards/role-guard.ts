@@ -5,5 +5,5 @@ import { inject } from '@angular/core';
 export const roleGuard: CanActivateFn = (route, state) => {
   const auth = inject(AuthService);
   // const roles = route.data['role'];
-  return auth.role === route.data['role'];
+  return auth.role?.toLowerCase() === route.data['role'].toLowerCase();
 };
